@@ -1,0 +1,13 @@
+[package]
+name = "using_ml_for_surge_and_overpressure_surrogate_modeling_for_real_time_pipeline_transient_analysis_bench"
+description = "Standalone Rust benchmark (no Python)"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[[bin]]
+name = "bench"
+path = "src/main.rs"
+
+[dependencies]
+using_ml_for_surge_and_overpressure_surrogate_modeling_for_real_time_pipeline_transient_analysis_core = { path = "../core" }

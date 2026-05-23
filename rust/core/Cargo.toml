@@ -1,0 +1,9 @@
+[package]
+name = "using_ml_for_surge_and_overpressure_surrogate_modeling_for_real_time_pipeline_transient_analysis_core"
+description = "Batch peak overpressure surrogate formula"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lib]
+path = "src/lib.rs"
