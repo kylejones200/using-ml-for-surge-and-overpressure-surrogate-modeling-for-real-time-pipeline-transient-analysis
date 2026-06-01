@@ -11,14 +11,7 @@ Let's start by considering what causes pressure surges in pipelines. Pressure su
 
 Where: `ΔP` = Pressure rise (Pa) `ρ` = Fluid density (kg/m³) `a` = Acoustic wave speed (m/s) `Δv` = Change in velocity (m/s)
 
-## About
 
-Place the code for this article in this repository.
-The original article export is saved as `article.md`.
-
-## Files
-
-Add your `.ipynb`, `.py`, `.yaml`, `.js`, `.ts`, or other project files here.
 
 ## Rust performance port
 
