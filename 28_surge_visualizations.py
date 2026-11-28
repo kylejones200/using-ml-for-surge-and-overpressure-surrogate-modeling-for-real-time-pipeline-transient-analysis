@@ -1,14 +1,16 @@
 import logging
+from pathlib import Path
 
 import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-import signalplot
 from sklearn.ensemble import GradientBoostingRegressor
 from sklearn.metrics import mean_absolute_error, r2_score
 from sklearn.model_selection import train_test_split
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import StandardScaler
+
+plt.style.use(Path(__file__).with_name("article.mplstyle"))
 
 
 def use_black_gray_with_different_line_styles_to_dis(X, X_test, logger, model, y_test) -> None:
@@ -45,7 +47,10 @@ def use_black_gray_with_different_line_styles_to_dis(X, X_test, logger, model, y
     ax.set_ylabel("Predicted Peak Overpressure (psig)")
     ax.set_title("Surge vs. Closure Time by Flow Velocity", pad=15)
     ax.legend(loc="upper right", frameon=False)
-    signalplot.tidy_axes(ax)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.spines[["left", "bottom"]].set_color("0.35")
+    ax.spines[["left", "bottom"]].set_linewidth(0.8)
+    ax.tick_params(colors="0.25", width=0.8, length=3)
     ax.annotate(
         "Safe Zone\n(Below MAOP)",
         xy=(8, 230),
@@ -56,7 +61,7 @@ def use_black_gray_with_different_line_styles_to_dis(X, X_test, logger, model, y
         alpha=0.7,
     )
     plt.tight_layout()
-    signalplot.save("28_surge_vs_closure_time.png")
+    plt.savefig("28_surge_vs_closure_time.png")
     plt.close()
     logger.info("✓ Surge curves saved")
     logger.info("Generating feature importance plot...")
@@ -86,9 +91,12 @@ def use_black_gray_with_different_line_styles_to_dis(X, X_test, logger, model, y
             va="bottom",
             fontsize=9,
         )
-    signalplot.tidy_axes(ax)
+    ax.spines[["top", "right"]].set_visible(False)
+    ax.spines[["left", "bottom"]].set_color("0.35")
+    ax.spines[["left", "bottom"]].set_linewidth(0.8)
+    ax.tick_params(colors="0.25", width=0.8, length=3)
     plt.tight_layout()
-    signalplot.save("28_surge_feature_importance.png")
+    plt.savefig("28_surge_feature_importance.png")
     plt.close()
     logger.info("✓ Feature importance saved")
     logger.info("=== All visualizations generated successfully! ===")
@@ -183,7 +191,6 @@ def prepare_base() -> None:
     model.fit(X_train, y_train)
     logger.info("✓ Model trained")
     logger.info("\nGenerating surge vs. closure time curves...")
-    signalplot.apply(font_family="serif")
     use_black_gray_with_different_line_styles_to_dis(X, X_test, logger, model, y_test)
 
 
