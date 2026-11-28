@@ -778,18 +778,6 @@ wheels = [
 ]
 
 [[package]]
-name = "signalplot"
-version = "0.1.3"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "matplotlib" },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/41/10/21ad9dfedd0536829e2cbd147c9675aba0aab913d485112ba6869df54cb4/signalplot-0.1.3.tar.gz", hash = "sha256:a9872df76c2ceb17954154dba5be32253241fa6448b1637a163d8c30d80e0c85", size = 13328, upload-time = "2026-04-21T23:36:45.544Z" }
-wheels = [
-    { url = "https://files.pythonhosted.org/packages/06/00/2033197730f1252ce946f74c295cbf3322512ed1e2aca1f91ea326f0f22d/signalplot-0.1.3-py3-none-any.whl", hash = "sha256:f04b3c1ac75a43b0bf18f39b73b4492ccf6364db093c4001704ee7e63fb20dad", size = 10568, upload-time = "2026-04-21T23:36:44.009Z" },
-]
-
-[[package]]
 name = "six"
 version = "1.17.0"
 source = { registry = "https://pypi.org/simple" }
@@ -848,7 +836,6 @@ dependencies = [
     { name = "pydantic" },
     { name = "pytest" },
     { name = "scikit-learn" },
-    { name = "signalplot" },
 ]
 
 [package.metadata]
@@ -859,5 +846,4 @@ requires-dist = [
     { name = "pydantic", specifier = ">=2.10.0" },
     { name = "pytest", specifier = ">=8.0" },
     { name = "scikit-learn", specifier = ">=1.8.0" },
-    { name = "signalplot", specifier = ">=0.1" },
 ]
